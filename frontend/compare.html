@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bank Comparison — Opinion Mining Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="css/custom.css"/>
+</head>
+<body>
+
+<nav class="om-navbar">
+  <a href="index.html" class="brand">
+    OpinionMine <span>/ Nigerian Digital Services</span>
+  </a>
+  <ul class="om-nav-links">
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="issues.html">Issue Clusters</a></li>
+    <li><a href="compare.html" class="active">Bank Comparison</a></li>
+  </ul>
+</nav>
+
+<div class="om-page">
+
+  <div class="om-page-header">
+    <h1>Bank Comparison</h1>
+    <p>Sentiment breakdown and top complaint clusters across all banks</p>
+  </div>
+
+  <!-- Grouped bar chart -->
+  <div class="om-card" style="margin-bottom:1.5rem">
+    <div class="om-card-header">
+      <h2>Sentiment by Bank</h2>
+      <span class="card-sub">positive / negative / neutral counts</span>
+    </div>
+    <div id="barSpinner"></div>
+    <div class="om-chart-wrap" style="height:320px">
+      <canvas id="compareBar"></canvas>
+    </div>
+  </div>
+
+  <!-- Comparison table -->
+  <div class="om-card">
+    <div class="om-card-header">
+      <h2>Bank Summary Table</h2>
+      <span class="card-sub" id="worstBankNote"></span>
+    </div>
+    <div id="tableSpinner"></div>
+    <div class="om-table-wrap" id="tableWrap" style="display:none">
+      <table class="om-table">
+        <thead>
+          <tr>
+            <th>Bank</th>
+            <th>Total Reviews</th>
+            <th>% Negative</th>
+            <th>% Positive</th>
+            <th>% Neutral</th>
+            <th>Top Complaint Cluster</th>
+          </tr>
+        </thead>
+        <tbody id="compareTbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<footer class="om-footer">
+  ML Opinion Mining System · Amaogu Faith Ihedinma (21/52HA042) · UNILORIN · 2026
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/compare.js"></script>
+</body>
+</html>

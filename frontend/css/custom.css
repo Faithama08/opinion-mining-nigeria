@@ -1,0 +1,409 @@
+/* ============================================================
+   Opinion Mining Dashboard — Custom Styles
+   Spec colours: Negative #E24B4A | Positive #1D9E75 | Neutral #888780
+   Font: DM Sans (body) + DM Mono (data)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+:root {
+  --neg:        #E24B4A;
+  --neg-light:  #fdecea;
+  --pos:        #1D9E75;
+  --pos-light:  #e6f6f1;
+  --neu:        #888780;
+  --neu-light:  #f2f2f1;
+
+  --bg:         #f7f8fa;
+  --surface:    #ffffff;
+  --border:     #e8eaed;
+  --text-1:     #111318;
+  --text-2:     #4b5263;
+  --text-3:     #8b92a1;
+
+  --accent:     #1F3864;
+  --accent-2:   #2E5090;
+
+  --radius:     10px;
+  --shadow:     0 1px 3px rgba(0,0,0,.07), 0 4px 12px rgba(0,0,0,.05);
+  --shadow-md:  0 4px 16px rgba(0,0,0,.10);
+
+  --font:       'DM Sans', system-ui, sans-serif;
+  --mono:       'DM Mono', 'Fira Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text-1);
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── Navbar ─────────────────────────────────────────────── */
+.om-navbar {
+  background: var(--accent);
+  padding: 0 1.5rem;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,.18);
+}
+.om-navbar .brand {
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: .02em;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.om-navbar .brand span {
+  font-weight: 300;
+  opacity: .7;
+}
+.om-nav-links {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+}
+.om-nav-links a {
+  color: rgba(255,255,255,.7);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all .15s;
+}
+.om-nav-links a:hover,
+.om-nav-links a.active {
+  color: #fff;
+  background: rgba(255,255,255,.12);
+}
+
+/* ── Page shell ─────────────────────────────────────────── */
+.om-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.75rem 1.5rem 3rem;
+}
+.om-page-header {
+  margin-bottom: 1.5rem;
+}
+.om-page-header h1 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -.01em;
+}
+.om-page-header p {
+  font-size: 13px;
+  color: var(--text-3);
+  margin-top: 2px;
+}
+
+/* ── Filter bar ─────────────────────────────────────────── */
+.om-filters {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .9rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  align-items: flex-end;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+}
+.om-filters label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  display: block;
+  margin-bottom: 4px;
+}
+.om-filters select,
+.om-filters input[type="date"],
+.om-filters input[type="number"] {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-family: var(--font);
+  color: var(--text-1);
+  background: var(--bg);
+  outline: none;
+  transition: border-color .15s;
+  min-width: 140px;
+}
+.om-filters select:focus,
+.om-filters input:focus {
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 3px rgba(46,80,144,.1);
+}
+.om-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: var(--font);
+  cursor: pointer;
+  border: none;
+  transition: all .15s;
+  text-decoration: none;
+}
+.om-btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.om-btn-primary:hover { background: var(--accent-2); }
+.om-btn-ghost {
+  background: transparent;
+  color: var(--text-2);
+  border: 1px solid var(--border);
+}
+.om-btn-ghost:hover { background: var(--bg); border-color: var(--text-3); }
+
+/* ── Metric cards ───────────────────────────────────────── */
+.om-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.om-metric {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.25rem;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.om-metric::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--accent);
+}
+.om-metric.neg::before  { background: var(--neg); }
+.om-metric.pos::before  { background: var(--pos); }
+.om-metric.neu::before  { background: var(--neu); }
+.om-metric .label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.om-metric .value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-1);
+  line-height: 1.15;
+  margin-top: 4px;
+  font-family: var(--mono);
+}
+.om-metric .sub {
+  font-size: 12px;
+  color: var(--text-3);
+  margin-top: 2px;
+}
+
+/* ── Chart cards ────────────────────────────────────────── */
+.om-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.om-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 900px) {
+  .om-grid-2, .om-grid-3 { grid-template-columns: 1fr; }
+}
+.om-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.om-card-header {
+  padding: .9rem 1.25rem .6rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.om-card-header h2 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-1);
+  letter-spacing: -.01em;
+}
+.om-card-header .card-sub {
+  font-size: 11px;
+  color: var(--text-3);
+}
+.om-card-body {
+  padding: 1rem 1.25rem;
+}
+.om-chart-wrap {
+  position: relative;
+  padding: .75rem 1.25rem 1rem;
+}
+
+/* ── Table ──────────────────────────────────────────────── */
+.om-table-wrap {
+  overflow-x: auto;
+}
+table.om-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+table.om-table thead th {
+  text-align: left;
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--text-3);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+table.om-table tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-2);
+  vertical-align: middle;
+}
+table.om-table tbody tr:last-child td { border-bottom: none; }
+table.om-table tbody tr:hover { background: var(--bg); }
+table.om-table tbody tr.clickable { cursor: pointer; }
+table.om-table tbody tr.clickable:hover { background: #eef2f9; }
+table.om-table tbody tr.highlight-neg td { color: var(--neg); font-weight: 600; }
+
+/* ── Pills / keywords ───────────────────────────────────── */
+.om-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--neu-light);
+  color: var(--text-2);
+  border: 1px solid var(--border);
+  margin: 2px 2px;
+}
+.om-pill.neg { background: var(--neg-light); color: var(--neg); border-color: #f5c1c0; }
+.om-pill.pos { background: var(--pos-light); color: var(--pos); border-color: #b3e4d4; }
+
+/* ── Badges ─────────────────────────────────────────────── */
+.om-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--mono);
+}
+.om-badge-neg { background: var(--neg-light); color: var(--neg); }
+.om-badge-pos { background: var(--pos-light); color: var(--pos); }
+.om-badge-neu { background: var(--neu-light); color: var(--neu); }
+
+/* ── Trend arrows ───────────────────────────────────────── */
+.trend-up   { color: var(--neg); font-size: 13px; }
+.trend-down { color: var(--pos); font-size: 13px; }
+.trend-flat { color: var(--neu); font-size: 13px; }
+
+/* ── Spinner / states ───────────────────────────────────── */
+.om-spinner-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  flex-direction: column;
+  gap: .75rem;
+}
+.om-spinner {
+  width: 32px; height: 32px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.om-error {
+  background: var(--neg-light);
+  border: 1px solid #f5c1c0;
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  color: var(--neg);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.om-empty {
+  text-align: center;
+  padding: 2.5rem;
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+/* ── Drilldown ──────────────────────────────────────────── */
+.om-cluster-hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow);
+}
+.om-cluster-hero h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: .5rem;
+}
+.om-cluster-hero .meta {
+  font-size: 12px;
+  color: var(--text-3);
+  margin-top: .5rem;
+}
+
+/* ── Star rating ────────────────────────────────────────── */
+.om-stars { color: #f5a623; letter-spacing: 1px; font-size: 13px; }
+
+/* ── Footer ─────────────────────────────────────────────── */
+.om-footer {
+  text-align: center;
+  padding: 2rem;
+  font-size: 11px;
+  color: var(--text-3);
+  border-top: 1px solid var(--border);
+  margin-top: 3rem;
+}

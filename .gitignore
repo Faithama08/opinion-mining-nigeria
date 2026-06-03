@@ -1,0 +1,65 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# OPINION MINING SYSTEM — .gitignore
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ─── Secrets ──────────────────────────────────────────────────────────────────
+.env
+
+# ─── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv/
+pip-wheel-metadata/
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ─── Data (too large for Git — download via scripts) ──────────────────────────
+data/raw/
+data/processed/
+
+# ─── Models (too large for Git — save to Google Drive or HuggingFace Hub) ─────
+models/best_model/
+models/baselines/*.joblib
+# Keep results JSON files — they are small and useful for the report
+!models/results/
+
+# ─── Database ─────────────────────────────────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+
+# ─── Jupyter notebooks — outputs only (keep cell code) ───────────────────────
+# Uncomment if you want to strip outputs before committing:
+# *.ipynb
+
+# ─── OS files ─────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── IDE ──────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ─── Testing & coverage ───────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# ─── Logs ─────────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ─── UMAP / HDBSCAN cache ─────────────────────────────────────────────────────
+*.npy
+*.pkl
