@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cluster Drill-Down — Opinion Mining Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="css/custom.css"/>
+</head>
+<body>
+
+<nav class="om-navbar">
+  <a href="index.html" class="brand">
+    OpinionMine <span>/ Nigerian Digital Services</span>
+  </a>
+  <ul class="om-nav-links">
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="issues.html">Issue Clusters</a></li>
+    <li><a href="compare.html">Bank Comparison</a></li>
+  </ul>
+</nav>
+
+<div class="om-page">
+
+  <!-- Back button -->
+  <div style="margin-bottom:1rem">
+    <a href="issues.html" class="om-btn om-btn-ghost" style="font-size:13px">
+      ← Back to Issue Clusters
+    </a>
+  </div>
+
+  <!-- Cluster hero: label + keywords + meta -->
+  <div id="heroSpinner"></div>
+  <div class="om-cluster-hero" id="clusterHero" style="display:none">
+    <h2 id="clusterLabel">—</h2>
+    <div id="keywordPills"></div>
+    <div class="meta" id="clusterMeta"></div>
+  </div>
+
+  <!-- Trend line: this cluster's volume over time -->
+  <div class="om-card" style="margin-bottom:1.5rem" id="trendCard">
+    <div class="om-card-header">
+      <h2>Volume Over Time</h2>
+      <span class="card-sub">weekly review count for this cluster</span>
+    </div>
+    <div id="trendSpinner"></div>
+    <div class="om-chart-wrap" style="height:220px">
+      <canvas id="clusterTrendLine"></canvas>
+    </div>
+  </div>
+
+  <!-- Representative reviews table -->
+  <div class="om-card">
+    <div class="om-card-header">
+      <h2>Reviews</h2>
+      <span class="card-sub">representative reviews shown first</span>
+    </div>
+    <div id="reviewsSpinner"></div>
+    <div class="om-table-wrap" id="reviewsWrap" style="display:none">
+      <table class="om-table">
+        <thead>
+          <tr>
+            <th>Bank</th>
+            <th>Date</th>
+            <th>Rating</th>
+            <th>Sentiment</th>
+            <th style="width:50%">Review text</th>
+          </tr>
+        </thead>
+        <tbody id="reviewsTbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<footer class="om-footer">
+  ML Opinion Mining System · Amaogu Faith Ihedinma (21/52HA042) · UNILORIN · 2026
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/drilldown.js"></script>
+</body>
+</html>

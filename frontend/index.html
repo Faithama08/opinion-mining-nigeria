@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Overview — Opinion Mining Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="css/custom.css"/>
+</head>
+<body>
+
+<!-- ── Navbar ──────────────────────────────────────────────────────────────── -->
+<nav class="om-navbar">
+  <a href="index.html" class="brand">
+    OpinionMine <span>/ Nigerian Digital Services</span>
+  </a>
+  <ul class="om-nav-links">
+    <li><a href="index.html"   class="active">Overview</a></li>
+    <li><a href="issues.html">Issue Clusters</a></li>
+    <li><a href="compare.html">Bank Comparison</a></li>
+  </ul>
+</nav>
+
+<!-- ── Page ────────────────────────────────────────────────────────────────── -->
+<div class="om-page">
+
+  <div class="om-page-header">
+    <h1>Overview</h1>
+    <p>Sentiment distribution and trends across Nigerian bank app reviews</p>
+  </div>
+
+  <!-- Filters -->
+  <div class="om-filters">
+    <div>
+      <label for="bankFilter">Bank</label>
+      <select id="bankFilter"><option value="">All banks</option></select>
+    </div>
+    <div>
+      <label for="dateFrom">From</label>
+      <input type="date" id="dateFrom"/>
+    </div>
+    <div>
+      <label for="dateTo">To</label>
+      <input type="date" id="dateTo"/>
+    </div>
+    <div style="padding-top:18px">
+      <button class="om-btn om-btn-primary" onclick="loadAll()">Apply</button>
+    </div>
+  </div>
+
+  <!-- Metric cards -->
+  <div class="om-metrics" id="metricsRow">
+    <div class="om-metric"><div class="label">Total Reviews</div><div class="value" id="mTotal">—</div></div>
+    <div class="om-metric neg"><div class="label">Negative</div><div class="value" id="mNeg">—</div><div class="sub" id="mNegPct"></div></div>
+    <div class="om-metric pos"><div class="label">Positive</div><div class="value" id="mPos">—</div><div class="sub" id="mPosPct"></div></div>
+    <div class="om-metric"><div class="label">Issue Clusters</div><div class="value" id="mClusters">—</div><div class="sub">discovered themes</div></div>
+  </div>
+
+  <!-- Doughnut + Top clusters bar -->
+  <div class="om-grid-2">
+    <div class="om-card">
+      <div class="om-card-header">
+        <h2>Sentiment Distribution</h2>
+        <span class="card-sub" id="distSubtitle">All banks</span>
+      </div>
+      <div id="distSpinner"></div>
+      <div class="om-chart-wrap" style="max-height:300px">
+        <canvas id="doughnutChart"></canvas>
+      </div>
+    </div>
+
+    <div class="om-card">
+      <div class="om-card-header">
+        <h2>Top 5 Issue Clusters</h2>
+        <span class="card-sub">by review volume</span>
+      </div>
+      <div id="clustersSpinner"></div>
+      <div class="om-chart-wrap" style="max-height:300px">
+        <canvas id="clustersBar"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Weekly trend line -->
+  <div class="om-card" style="margin-bottom:1.5rem">
+    <div class="om-card-header">
+      <h2>Weekly Negative Review Volume</h2>
+      <span class="card-sub">trend over time</span>
+    </div>
+    <div id="trendSpinner"></div>
+    <div class="om-chart-wrap" style="height:240px">
+      <canvas id="trendLine"></canvas>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="om-footer">
+  ML Opinion Mining System · Amaogu Faith Ihedinma (21/52HA042) · UNILORIN · 2026
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/overview.js"></script>
+</body>
+</html>
