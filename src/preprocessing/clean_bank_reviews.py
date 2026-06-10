@@ -31,6 +31,39 @@ BANK_REVIEWS_REPO = "Federal-University-Lokoja/Bank-Review"
 OUTPUT_PATH = settings.DATA_PROCESSED / "bank_reviews_clean.csv"
 
 
+def _patch_dill_batch_setitems() -> None:
+    """
+    Compatibility shim for Python 3.14 + older dill/HF datasets builds.
+    """
+    try:
+        import inspect
+        import dill
+
+        old_method = dill.Pickler._batch_setitems
+        params = inspect.signature(old_method).parameters
+        if len(params) != 2:
+            return
+
+        def _batch_setitems(self, items, obj=None):
+            return old_method(self, items)
+
+        dill.Pickler._batch_setitems = _batch_setitems
+        logger.info("Applied dill Pickler compatibility shim for this run")
+    except Exception as e:
+        logger.debug("Could not apply dill compatibility shim: {}", e)
+
+
+def _load_dataset_safe(repo: str, **kwargs):
+    """Load a HuggingFace dataset and retry once after applying the dill shim."""
+    try:
+        return load_dataset(repo, **kwargs)
+    except TypeError as e:
+        if "Pickler._batch_setitems" not in str(e):
+            raise
+        _patch_dill_batch_setitems()
+        return load_dataset(repo, **kwargs)
+
+
 def _make_review_id(bank_name: str, raw_text: str, idx: int) -> str:
     """Generate a stable unique ID for each review."""
     content = f"{bank_name}|{raw_text}|{idx}"
@@ -62,9 +95,11 @@ def _parse_star_rating(val) -> int | None:
 def main() -> None:
     settings.DATA_PROCESSED.mkdir(parents=True, exist_ok=True)
 
+    _patch_dill_batch_setitems()
+
     logger.info("Loading Nigerian Bank Reviews from HuggingFace: {}", BANK_REVIEWS_REPO)
     try:
-        ds = load_dataset(BANK_REVIEWS_REPO, trust_remote_code=True)
+        ds = _load_dataset_safe(BANK_REVIEWS_REPO, trust_remote_code=True)
     except Exception as e:
         logger.error("Failed to load dataset: {}", e)
         logger.info("Hint: Check your internet connection. If behind a firewall, set HF_TOKEN in .env")

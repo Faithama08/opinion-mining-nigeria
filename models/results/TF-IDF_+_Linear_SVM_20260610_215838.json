@@ -1,0 +1,38 @@
+{
+  "model_name": "TF-IDF + Linear SVM",
+  "dataset_split": "test",
+  "macro_f1": 0.7305,
+  "weighted_f1": 0.7496,
+  "accuracy": 0.7487,
+  "per_class_f1": {
+    "negative": 0.8208548614372945,
+    "neutral": 0.6561317183951552,
+    "positive": 0.7144438976377953
+  },
+  "confusion_matrix": [
+    [
+      8738,
+      634,
+      1680
+    ],
+    [
+      769,
+      3467,
+      1425
+    ],
+    [
+      731,
+      806,
+      5807
+    ]
+  ],
+  "confusion_matrix_labels": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "classification_report": "              precision    recall  f1-score   support\n\n    negative       0.85      0.79      0.82     11052\n     neutral       0.71      0.61      0.66      5661\n    positive       0.65      0.79      0.71      7344\n\n    accuracy                           0.75     24057\n   macro avg       0.74      0.73      0.73     24057\nweighted avg       0.76      0.75      0.75     24057\n",
+  "n_samples": 24057,
+  "evaluated_at": "2026-06-10T21:58:36.119726",
+  "val_macro_f1": 0.8313
+}

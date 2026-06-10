@@ -1,0 +1,38 @@
+{
+  "model_name": "TF-IDF + Logistic Regression",
+  "dataset_split": "test",
+  "macro_f1": 0.7108,
+  "weighted_f1": 0.7242,
+  "accuracy": 0.7194,
+  "per_class_f1": {
+    "negative": 0.775266027846895,
+    "neutral": 0.6603162859520947,
+    "positive": 0.6967195307408212
+  },
+  "confusion_matrix": [
+    [
+      7322,
+      882,
+      2848
+    ],
+    [
+      285,
+      3570,
+      1806
+    ],
+    [
+      230,
+      700,
+      6414
+    ]
+  ],
+  "confusion_matrix_labels": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "classification_report": "              precision    recall  f1-score   support\n\n    negative       0.93      0.66      0.78     11052\n     neutral       0.69      0.63      0.66      5661\n    positive       0.58      0.87      0.70      7344\n\n    accuracy                           0.72     24057\n   macro avg       0.74      0.72      0.71     24057\nweighted avg       0.77      0.72      0.72     24057\n",
+  "n_samples": 24057,
+  "evaluated_at": "2026-06-10T21:51:33.245173",
+  "val_macro_f1": 0.7875
+}
